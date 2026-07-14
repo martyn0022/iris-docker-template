@@ -3,3 +3,7 @@ iris.key
 **/iris.key
 **/durable
 durable
+
+# IRIS database data files - large, environment-specific, do not commit
+*.DAT
+*.WIJ

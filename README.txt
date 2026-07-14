@@ -1,38 +1,20 @@
 DEMO: DOCKER-COMPOSE IRIS AND WEB GATEWAY WITH NO PRIVATE WEB SERVER
 OVERVIEW
 
-This Docker Compose setup demonstrates a multi-instance InterSystems IRIS environment with dedicated Web Gateway containers:
+This Docker Compose setup demonstrates a standard InterSystems IRIS deployment fronted by a dedicated Web Gateway container:
 
-iris-data-server - Main IRIS data server instance (ports 8881, 52773)
+iris - InterSystems IRIS instance (ports 1972, 52773)
 
-iris-app-1 - IRIS application server instance 1 (ports 8884, 52774)
-
-iris-app-2 - IRIS application server instance 2 (ports 8885, 52775)
-
-webgateway-data - Web Gateway for data server (ports 9080, 9443)
-
-webgateway-app-1 - Web Gateway for app server 1 (ports 9081, 9444)
-
-webgateway-app-2 - Web Gateway for app server 2 (ports 9082, 9445)
+webgateway - Web Gateway serving IRIS (ports 8080, 8443)
 
 This configuration allows you to access the Management Portal through the Web Gateway without relying on IRIS's private web server.
 
 ACCESS POINTS
 
-Data Server Management Portal:
-HTTP: http://localhost:9080/csp/sys/UtilHome.csp
+Management Portal (via Web Gateway):
+HTTP: http://localhost:8080/csp/sys/UtilHome.csp
 
-HTTPS: https://localhost:9443/csp/sys/UtilHome.csp
-
-App Server 1 Management Portal:
-HTTP: http://localhost:9081/csp/sys/UtilHome.csp
-
-HTTPS: https://localhost:9444/csp/sys/UtilHome.csp
-
-App Server 2 Management Portal:
-HTTP: http://localhost:9082/csp/sys/UtilHome.csp
-
-HTTPS: https://localhost:9445/csp/sys/UtilHome.csp
+HTTPS: https://localhost:8443/csp/sys/UtilHome.csp
 
 (Replace localhost with the name or IP address of the host machine if needed.)
 
@@ -42,7 +24,7 @@ Docker Desktop installed and running
 
 Access to InterSystems Container Registry: https://containers.intersystems.com/contents/containers
 
-IRIS license keys (iris.key) for each IRIS instance
+An IRIS license key (iris.key)
 
 QUICK START (GENERAL)
 
@@ -51,28 +33,19 @@ https://containers.intersystems.com/contents/containers
 
 (copy the provided docker login command and run it in your terminal)
 
-Create 3 folders named:
-
-data-server
-
-app-1
-
-app-2
-under the iris folder
-
-Place your IRIS license keys (see LICENSE KEY PLACEMENT section below)
+Place your IRIS license key (see LICENSE KEY PLACEMENT section below)
 
 Run:
 ./setup.sh
 This will:
-Build and start all containers
+Build and start the containers
 Set proper permissions on bind mounts
 Access the Management Portal at the URLs listed above
 
 To stop and clean up, run:
 ./cleanup.sh
 This will:
-Stop and remove all containers
+Stop and remove the containers
 Remove durable data directories
 Clean up log files
 
@@ -91,11 +64,7 @@ Run it in PowerShell:
 
 docker login containers.intersystems.com
 
-C) Create required folder structure
-From the repo root in PowerShell:
-New-Item -ItemType Directory -Force -Path iris\data-server, iris\app-1, iris\app-2 | Out-Null
-
-D) Run setup and cleanup scripts
+C) Run setup and cleanup scripts
 Option 1 (Recommended): Git Bash
 
 Open Git Bash in the repo root and run:
@@ -129,15 +98,11 @@ Copy the docker login command shown on the page
 Run it in Terminal:
 docker login containers.intersystems.com
 
-B) Create required folder structure
-From the repo root:
-mkdir -p iris/data-server iris/app-1 iris/app-2
-
-C) Ensure scripts are executable
+B) Ensure scripts are executable
 From the repo root:
 chmod +x setup.sh cleanup.sh
 
-D) Run setup and cleanup scripts
+C) Run setup and cleanup scripts
 Run setup:
 ./setup.sh
 
@@ -146,13 +111,11 @@ Stop and clean up:
 
 LICENSE KEY PLACEMENT
 
-You MUST provide your own IRIS license key files for the containers to work. Place your iris.key files in the following locations:
+You MUST provide your own IRIS license key file for the container to work. Place your iris.key file in the following location:
 
-./iris/data-server/iris.key - For the data server instance
-./iris/app-1/iris.key - For application server 1
-./iris/app-2/iris.key - For application server 2
+./iris/iris.key - For the IRIS instance
 
-IMPORTANT: The iris.key files are intentionally excluded from git tracking for security.
+IMPORTANT: The iris.key file is intentionally excluded from git tracking for security.
 
 DEFAULT CREDENTIALS
 
